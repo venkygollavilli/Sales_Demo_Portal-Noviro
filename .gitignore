@@ -52,3 +52,8 @@ htmlcov/
 
 # Jupyter
 .ipynb_checkpoints
+
+# Documentation files (internal use only)
+DEMO_PREPARATION_GUIDE.md
+WORKFLOW_DIAGRAMS.md
+QUICK_REFERENCE.md
