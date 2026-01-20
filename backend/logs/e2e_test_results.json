@@ -1,0 +1,96 @@
+{
+  "timestamp": "2026-01-18T22:12:48.339089",
+  "summary": {
+    "total": 16,
+    "passed": 15,
+    "failed": 1,
+    "pass_rate": 93.75
+  },
+  "results": {
+    "passed": [
+      {
+        "test": "Backend Health Check",
+        "status": "\u2705 PASS",
+        "message": "Status: healthy, DB: connected"
+      },
+      {
+        "test": "Login - admin (ADMIN)",
+        "status": "\u2705 PASS",
+        "message": "Role: ADMIN, Token: Present"
+      },
+      {
+        "test": "Login - user1 (USER)",
+        "status": "\u2705 PASS",
+        "message": "Role: USER, Token: Present"
+      },
+      {
+        "test": "Invalid Login Rejection",
+        "status": "\u2705 PASS",
+        "message": "Status: 401"
+      },
+      {
+        "test": "Get Applications List",
+        "status": "\u2705 PASS",
+        "message": "Found 7 apps, Load time: 0.05s"
+      },
+      {
+        "test": "Get Application Details",
+        "status": "\u2705 PASS",
+        "message": "Fields present: True"
+      },
+      {
+        "test": "Create Application (Admin)",
+        "status": "\u2705 PASS",
+        "message": "Created: 42c3f2d7-d186-437f-8771-ee6cb7a004b0"
+      },
+      {
+        "test": "Update Application (Admin)",
+        "status": "\u2705 PASS",
+        "message": "Updated: 42c3f2d7-d186-437f-8771-ee6cb7a004b0"
+      },
+      {
+        "test": "Delete Application (Admin)",
+        "status": "\u2705 PASS",
+        "message": "Status: 200"
+      },
+      {
+        "test": "Create User (Admin)",
+        "status": "\u2705 PASS",
+        "message": "Created: 2c148fce-c531-4612-87ce-12979b466394"
+      },
+      {
+        "test": "Get Users List (Admin)",
+        "status": "\u2705 PASS",
+        "message": "Found 6 users"
+      },
+      {
+        "test": "Regular User Admin Access Blocked",
+        "status": "\u2705 PASS",
+        "message": "Status: 403"
+      },
+      {
+        "test": "Unauthorized Access Blocked",
+        "status": "\u2705 PASS",
+        "message": "Status: 401"
+      },
+      {
+        "test": "Application Search",
+        "status": "\u2705 PASS",
+        "message": "Found 7 results"
+      },
+      {
+        "test": "Application Filter by Status",
+        "status": "\u2705 PASS",
+        "message": "Found 5 RUNNING apps"
+      }
+    ],
+    "failed": [
+      {
+        "test": "Refresh Application Status",
+        "status": "\u274c FAIL",
+        "message": "Status: DOWN, Time: 3.33s"
+      }
+    ],
+    "total": 16
+  }
+}
