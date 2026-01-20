@@ -2,23 +2,7 @@
 
 A production-ready web application for managing and cataloging demo applications, designed for sales and pre-sales teams. This portal provides a centralized catalog of applications with health monitoring, demo video integration, and role-based access control.
 
-## 📋 Table of Contents
 
-- [Overview](#overview)
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
-- [Configuration](#configuration)
-- [Running the Application](#running-the-application)
-- [API Documentation](#api-documentation)
-- [Database Setup](#database-setup)
-- [Testing](#testing)
-- [Deployment](#deployment)
-- [Security](#security)
-- [Troubleshooting](#troubleshooting)
-- [Contributing](#contributing)
-- [License](#license)
 
 ## 🎯 Overview
 
