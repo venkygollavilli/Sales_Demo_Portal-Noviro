@@ -57,7 +57,7 @@ export default function EditApplication() {
     } catch (error: unknown) {
       const errorMessage =
         error && typeof error === "object" && "response" in error
-          ? (error.response as any)?.data?.detail || "Failed to update application"
+          ? (error.response as { data?: { detail?: string } })?.data?.detail || "Failed to update application"
           : "Failed to update application";
       showError(errorMessage);
     } finally {

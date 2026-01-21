@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { getApplications, deleteApplication, refreshApplicationStatus } from "../../api/applications.api";
 import type { Application, PaginatedApplications, ApplicationFilters } from "../../types/application";
@@ -32,11 +32,7 @@ export default function ApplicationList() {
   });
   const [refreshingId, setRefreshingId] = useState<string | null>(null);
 
-  useEffect(() => {
-    fetchApplications(); // Initial load
-  }, []);
-
-  const fetchApplications = async (pageNum: number = pagination.page) => {
+  const fetchApplications = useCallback(async (pageNum: number = pagination.page) => {
     try {
       setLoading(true);
       const filters: ApplicationFilters = {
@@ -51,12 +47,16 @@ export default function ApplicationList() {
         limit: data.limit,
         pages: data.pages,
       });
-    } catch (error) {
+    } catch {
       showError("Failed to load applications");
     } finally {
       setLoading(false);
     }
-  };
+  }, [pagination.limit, pagination.page, showError]);
+
+  useEffect(() => {
+    fetchApplications(); // Initial load
+  }, [fetchApplications]);
 
   const handleDelete = async () => {
     if (!deleteModal.app) return;
@@ -67,7 +67,7 @@ export default function ApplicationList() {
       setApplications((prev) => prev.filter((app) => app.id !== deleteModal.app!.id));
       setDeleteModal({ isOpen: false, app: null });
       showSuccess("Application deleted successfully");
-    } catch (error) {
+    } catch {
       showError("Failed to delete application");
     } finally {
       setDeletingId(null);
@@ -82,7 +82,7 @@ export default function ApplicationList() {
         prev.map((app) => (app.id === id ? updated : app))
       );
       showSuccess("Status refreshed successfully");
-    } catch (error) {
+    } catch {
       showError("Failed to refresh status");
     } finally {
       setRefreshingId(null);

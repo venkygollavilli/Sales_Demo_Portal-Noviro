@@ -119,7 +119,7 @@ def health_check():
         from app.database import SessionLocal
         db = SessionLocal()
         try:
-            db.execute(text("SELECT 1"))
+            db.execute(text("SELECT 1")).fetchone()
             db_status = "connected"
         except Exception as db_error:
             db_status = f"error: {str(db_error)}"

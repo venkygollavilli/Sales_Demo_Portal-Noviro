@@ -14,6 +14,7 @@ type AuthContextType = {
   logout: () => void;
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const AuthContext = createContext<AuthContextType | null>(null);
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
@@ -24,26 +25,30 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
     const token = localStorage.getItem("access_token");
-    
+
     if (storedUser && token) {
       try {
         const parsedUser = JSON.parse(storedUser);
-        setUser(parsedUser);
+        setUser(parsedUser); // eslint-disable-line react-hooks/set-state-in-effect
       } catch {
         // If parsing fails, clear storage
         localStorage.removeItem("user");
         localStorage.removeItem("access_token");
       }
     }
-    
+
     // Mark loading as complete after checking localStorage
     setIsLoading(false);
   }, []);
 
   const login = (token: string, user: User) => {
+    // Set localStorage first
     localStorage.setItem("access_token", token);
     localStorage.setItem("user", JSON.stringify(user));
+    // Then update state - this is synchronous for the current render
     setUser(user);
+    // Ensure isLoading is false after login
+    setIsLoading(false);
   };
 
   const logout = () => {

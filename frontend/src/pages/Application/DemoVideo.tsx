@@ -217,7 +217,7 @@ export default function DemoVideo() {
                   onError: () => {
                     setPlayerError(true);
                   }
-                } as any)}
+                } as React.ComponentProps<typeof ReactPlayer>)}
               />
             </div>
           )

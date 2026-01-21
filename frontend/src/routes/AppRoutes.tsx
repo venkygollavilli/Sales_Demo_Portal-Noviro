@@ -3,10 +3,12 @@ import { Suspense, lazy } from "react";
 import ErrorBoundary from "../components/common/ErrorBoundary";
 import SkeletonLoader from "../components/common/SkeletonLoader";
 
-// Lazy load components for code splitting
-const Login = lazy(() => import("../pages/Login"));
-const RequireAuth = lazy(() => import("../auth/RequireAuth"));
-const RequireAdmin = lazy(() => import("../auth/RequireAdmin"));
+// Eagerly load critical entry components for faster initial load
+import Login from "../pages/Login";
+import RequireAuth from "../auth/RequireAuth";
+import RequireAdmin from "../auth/RequireAdmin";
+
+// Lazy load other components for code splitting (not needed on initial page load)
 const AdminLayout = lazy(() => import("../layouts/AdminLayout"));
 const ConditionalLayout = lazy(() => import("../layouts/ConditionalLayout"));
 const ApplicationList = lazy(() => import("../pages/Admin/ApplicationList"));

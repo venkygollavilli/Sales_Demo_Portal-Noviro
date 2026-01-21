@@ -26,27 +26,84 @@ export default function Login() {
 
     try {
       setLoading(true);
+      console.log("Attempting login for user:", trimmedUsername);
+      
       // Send trimmed values to API
       const data = await loginApi({ 
         username: trimmedUsername, 
         password: trimmedPassword 
       });
+      
+      console.log("Login API response received:", { 
+        hasToken: !!data?.access_token, 
+        hasUser: !!data?.user,
+        userRole: data?.user?.role 
+      });
+      
+      // Verify we got the expected response
+      if (!data || !data.access_token || !data.user) {
+        console.error("Invalid login response:", data);
+        showError("Invalid response from server. Please try again.");
+        setLoading(false);
+        return;
+      }
+      
+      // Set auth state first
+      console.log("Setting auth state...");
       login(data.access_token, data.user);
       
+      // Small delay to ensure state is updated before navigation
+      // This prevents race conditions with RequireAuth checking auth state
+      await new Promise(resolve => setTimeout(resolve, 100));
+      
       // Redirect based on user role
+      console.log("Navigating to:", data.user.role === "ADMIN" ? "/admin/applications" : "/catalog");
       if (data.user.role === "ADMIN") {
-        navigate("/admin/applications");
+        navigate("/admin/applications", { replace: true });
       } else {
-        navigate("/catalog");
+        navigate("/catalog", { replace: true });
       }
     } catch (error: unknown) {
-      // Better error handling
-      const errorMessage = 
-        (error && typeof error === 'object' && 'response' in error && 
-         error.response && typeof error.response === 'object' && 'data' in error.response &&
-         error.response.data && typeof error.response.data === 'object' && 'detail' in error.response.data)
-          ? String(error.response.data.detail)
-          : "Invalid username or password";
+      // Enhanced error handling with better messages
+      let errorMessage = "Invalid username or password";
+      
+      if (error && typeof error === 'object') {
+        // Check for axios error response
+        if ('response' in error) {
+          const axiosError = error as { response?: { status?: number; data?: { detail?: string } } };
+          if (axiosError.response) {
+            if (axiosError.response.status === 401) {
+              errorMessage = "Invalid username or password";
+            } else if (axiosError.response.status === 429) {
+              errorMessage = "Too many login attempts. Please wait a minute and try again.";
+            } else if (axiosError.response.data?.detail) {
+              errorMessage = String(axiosError.response.data.detail);
+            } else {
+              errorMessage = `Login failed (Status: ${axiosError.response.status})`;
+            }
+          }
+        }
+        // Check for network errors and timeouts
+        else if ('message' in error) {
+          const message = String(error.message);
+          if (message.includes('Network Error') || message.includes('Failed to fetch')) {
+            errorMessage = "Cannot connect to server. Please check if the backend is running.";
+          } else if (message.includes('timeout') || message.includes('Timeout')) {
+            errorMessage = "Request timed out. Please check your connection and try again.";
+          } else {
+            errorMessage = `Connection error: ${message}`;
+          }
+        }
+        // Check for axios timeout errors (code: 'ECONNABORTED')
+        else if ('code' in error) {
+          const code = String(error.code);
+          if (code === 'ECONNABORTED') {
+            errorMessage = "Request timed out. Please check your connection and try again.";
+          }
+        }
+      }
+      
+      console.error("Login error:", error);
       showError(errorMessage);
     } finally {
       setLoading(false);

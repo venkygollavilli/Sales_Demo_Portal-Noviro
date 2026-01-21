@@ -55,8 +55,8 @@ export default function ApplicationForm({
           password = parts.slice(1).join(":").trim();
         }
       }
-      
-      setFormData({
+
+      setFormData({ // eslint-disable-line react-hooks/set-state-in-effect
         name: initialData.name,
         description: initialData.description || "",
         app_url: initialData.app_url,
@@ -112,7 +112,16 @@ export default function ApplicationForm({
     if (!validate()) return;
 
     // Prepare data for API (remove empty strings, convert to proper format)
-    const submitData: any = {
+    const submitData: {
+      name: string;
+      app_url: string;
+      health_check_url: string;
+      description?: string;
+      demo_video_url?: string;
+      environment?: "PROD" | "DEV";
+      login_credentials?: string;
+      status?: "RUNNING" | "DOWN" | "MAINTENANCE";
+    } = {
       name: formData.name.trim(),
       app_url: formData.app_url.trim(),
       health_check_url: formData.health_check_url.trim(),
@@ -143,7 +152,7 @@ export default function ApplicationForm({
       submitData.status = formData.status;
     }
 
-    await onSubmit(submitData);
+    await onSubmit(submitData as ApplicationFormData);
   };
 
   const handleChange = (

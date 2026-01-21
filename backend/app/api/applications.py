@@ -176,7 +176,7 @@ def update_application(
            raise HTTPException(status_code=404, detail="Application not found")
        
        try:
-           update_data = data.dict(exclude_unset=True)
+           update_data = data.model_dump(exclude_unset=True)
            # Convert HttpUrl objects to strings
            for field in ['app_url', 'demo_video_url', 'health_check_url']:
                if field in update_data and update_data[field] is not None:

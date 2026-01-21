@@ -50,7 +50,7 @@ export default function CatalogPage() {
 
     filtersRef.current = filters;
     fetchApplications();
-  }, [filters, filtersEqual]);
+  }, [filters, filtersEqual, showError]);
 
   // Handle filter changes - memoized to prevent infinite loop
   const handleFilterChange = useCallback((newFilters: ApplicationFilters) => {
@@ -61,7 +61,7 @@ export default function CatalogPage() {
       }
       return newFilters;
     });
-  }, []);
+  }, [filtersEqual]);
 
   return (
     <div className="container">

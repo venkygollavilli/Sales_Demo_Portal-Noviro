@@ -54,8 +54,8 @@ export default function UserList() {
       setUsers((prev) => prev.filter((user) => user.id !== deleteModal.user!.id));
       setDeleteModal({ isOpen: false, user: null });
       showSuccess(`User ${deleteModal.user.username} deleted successfully`);
-    } catch (error: any) {
-      const errorMessage = error?.response?.data?.detail || "Failed to delete user";
+    } catch (error: unknown) {
+      const errorMessage = (error as { response?: { data?: { detail?: string } } })?.response?.data?.detail || "Failed to delete user";
       showError(errorMessage);
     } finally {
       setDeletingId(null);

@@ -64,8 +64,8 @@ export default function CreateUser() {
       });
       showSuccess("User created successfully!");
       navigate("/admin/users");
-    } catch (err: any) {
-      const errorMessage = err.response?.data?.detail || "Failed to create user";
+    } catch (err: unknown) {
+      const errorMessage = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail || "Failed to create user";
       showError(errorMessage);
     } finally {
       setIsLoading(false);

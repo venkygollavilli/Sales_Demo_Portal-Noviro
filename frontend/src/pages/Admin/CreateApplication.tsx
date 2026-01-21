@@ -28,7 +28,7 @@ export default function CreateApplication() {
     } catch (error: unknown) {
       const errorMessage =
         error && typeof error === "object" && "response" in error
-          ? (error.response as any)?.data?.detail || "Failed to create application"
+          ? (error.response as { data?: { detail?: string } })?.data?.detail || "Failed to create application"
           : "Failed to create application";
       showError(errorMessage);
     } finally {
