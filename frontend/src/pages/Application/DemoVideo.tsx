@@ -162,34 +162,114 @@ export default function DemoVideo() {
         {!playerError ? (
           /* Try iframe for Google Drive videos */
           application.demo_video_url.includes("drive.google.com") ? (
-            <div style={{
-              position: "relative",
-              width: "100%",
-              paddingBottom: "56.25%", // 16:9 aspect ratio
-              height: 0,
-              overflow: "hidden",
-              borderRadius: "8px",
-              backgroundColor: "#000000",
-              boxShadow: "0 4px 12px rgba(0,0,0,0.15)"
-            }}>
-              <iframe
-                src={`https://drive.google.com/file/d/${application.demo_video_url.match(/\/d\/([a-zA-Z0-9_-]+)/)?.[1]}/preview`}
-                style={{
-                  position: "absolute",
-                  top: 0,
-                  left: 0,
+            (() => {
+              // Extract Google Drive file ID from various URL formats
+              let fileId = null;
+
+              // Try different Google Drive URL patterns
+              const patterns = [
+                /\/d\/([a-zA-Z0-9_-]+)/,  // /d/FILE_ID/
+                /id=([a-zA-Z0-9_-]+)/,    // ?id=FILE_ID or &id=FILE_ID
+                /\/file\/d\/([a-zA-Z0-9_-]+)/, // /file/d/FILE_ID/
+              ];
+
+              for (const pattern of patterns) {
+                const match = application.demo_video_url.match(pattern);
+                if (match && match[1]) {
+                  fileId = match[1];
+                  break;
+                }
+              }
+
+              if (!fileId) {
+                // If we can't extract file ID, fall back to error state
+                setPlayerError(true);
+                return null;
+              }
+
+              return (
+                <div style={{
+                  position: "relative",
                   width: "100%",
-                  height: "100%",
-                  border: "none",
-                  borderRadius: "8px"
-                }}
-                allow="autoplay; encrypted-media"
-                allowFullScreen
-                onError={() => {
-                  setPlayerError(true);
-                }}
-              />
-            </div>
+                  paddingBottom: "56.25%", // 16:9 aspect ratio
+                  height: 0,
+                  overflow: "hidden",
+                  borderRadius: "8px",
+                  backgroundColor: "#000000",
+                  boxShadow: "0 4px 12px rgba(0,0,0,0.15)"
+                }}>
+                  <iframe
+                    src={`https://drive.google.com/file/d/${fileId}/preview`}
+                    style={{
+                      position: "absolute",
+                      top: 0,
+                      left: 0,
+                      width: "100%",
+                      height: "100%",
+                      border: "none",
+                      borderRadius: "8px"
+                    }}
+                    allow="autoplay; encrypted-media"
+                    allowFullScreen
+                    onError={() => {
+                      setPlayerError(true);
+                    }}
+                  />
+                </div>
+              );
+            })()
+          ) : application.demo_video_url.includes("youtube.com") || application.demo_video_url.includes("youtu.be") ? (
+            /* Try iframe for YouTube videos */
+            (() => {
+              // Convert YouTube URLs to embed format
+              let embedUrl = application.demo_video_url;
+
+              // Handle youtu.be short URLs
+              if (application.demo_video_url.includes("youtu.be")) {
+                const videoId = application.demo_video_url.match(/youtu\.be\/([a-zA-Z0-9_-]+)/)?.[1];
+                if (videoId) {
+                  embedUrl = `https://www.youtube.com/embed/${videoId}`;
+                }
+              }
+              // Handle youtube.com URLs
+              else if (application.demo_video_url.includes("youtube.com")) {
+                const videoId = application.demo_video_url.match(/[?&]v=([a-zA-Z0-9_-]+)/)?.[1];
+                if (videoId) {
+                  embedUrl = `https://www.youtube.com/embed/${videoId}`;
+                }
+              }
+
+              return (
+                <div style={{
+                  position: "relative",
+                  width: "100%",
+                  paddingBottom: "56.25%", // 16:9 aspect ratio
+                  height: 0,
+                  overflow: "hidden",
+                  borderRadius: "8px",
+                  backgroundColor: "#000000",
+                  boxShadow: "0 4px 12px rgba(0,0,0,0.15)"
+                }}>
+                  <iframe
+                    src={`${embedUrl}?rel=0&modestbranding=1`}
+                    style={{
+                      position: "absolute",
+                      top: 0,
+                      left: 0,
+                      width: "100%",
+                      height: "100%",
+                      border: "none",
+                      borderRadius: "8px"
+                    }}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    onError={() => {
+                      setPlayerError(true);
+                    }}
+                  />
+                </div>
+              );
+            })()
           ) : (
             /* Try React Player for other URLs */
             <div style={{

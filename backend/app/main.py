@@ -8,6 +8,7 @@ from app.services.scheduler import start_scheduler
 from app.core.config import settings
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
+from starlette.responses import Response
 import uuid
 import os
 
